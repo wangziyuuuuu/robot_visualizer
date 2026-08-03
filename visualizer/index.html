@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot Visualizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Robot Visualizer</h1>
+        <p class="subtitle">按任务、日期和 episode 浏览真机采集数据</p>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </header>
+
+    <main class="shell">
+      <nav id="breadcrumbs" class="breadcrumbs" aria-label="面包屑导航"></nav>
+
+      <section id="task-view" class="view" aria-labelledby="task-title">
+        <div class="section-heading">
+          <h2 id="task-title">任务列表</h2>
+        </div>
+        <div id="task-grid" class="task-grid"></div>
+      </section>
+
+      <section id="date-view" class="view hidden" aria-labelledby="date-title">
+        <div class="section-heading">
+          <h2 id="date-title">采集日期</h2>
+        </div>
+        <div id="date-grid" class="date-grid"></div>
+      </section>
+
+      <section id="episode-view" class="view hidden" aria-labelledby="episode-title">
+        <div class="section-heading with-controls">
+          <div>
+            <h2 id="episode-title">Episodes</h2>
+            <p id="episode-summary" class="muted"></p>
+          </div>
+          <div id="pager-top" class="pager"></div>
+        </div>
+        <div id="episode-grid" class="episode-grid"></div>
+        <div id="pager-bottom" class="pager pager-bottom"></div>
+      </section>
+
+      <section id="empty-view" class="empty hidden">
+        <h2>暂无数据</h2>
+        <p>还没有可展示的任务索引。</p>
+      </section>
+    </main>
+
+    <div id="episode-overlay" class="episode-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="overlay-shell">
+        <button id="detail-close" class="overlay-close" type="button" aria-label="关闭详情">关闭</button>
+
+        <header class="detail-header">
+          <div>
+            <p class="detail-kicker">Episode Detail</p>
+            <h2 id="detail-title">Episode Detail</h2>
+          </div>
+          <div id="detail-meta" class="detail-meta"></div>
+        </header>
+
+        <div class="detail-controls" aria-label="播放控制">
+          <button id="detail-play-toggle" class="primary-button" type="button">播放</button>
+          <div class="rate-group" aria-label="倍速">
+            <button type="button" data-rate="0.5">0.5x</button>
+            <button type="button" data-rate="1" class="active">1x</button>
+            <button type="button" data-rate="2">2x</button>
+          </div>
+          <div class="seek-wrap">
+            <input id="detail-seek" type="range" min="0" max="0" step="0.01" value="0" />
+            <span id="detail-time" class="time-label">0.0 / 0.0s</span>
+          </div>
+        </div>
+
+        <section class="detail-content" aria-label="视频和 action 图表">
+          <div class="video-matrix" aria-label="四路视频">
+            <article class="detail-video-card" data-camera="head_left">
+              <h3>head_left</h3>
+              <div class="video-stack">
+                <video class="detail-video" muted playsinline preload="auto"></video>
+              </div>
+            </article>
+            <article class="detail-video-card" data-camera="head_right">
+              <h3>head_right</h3>
+              <div class="video-stack">
+                <video class="detail-video" muted playsinline preload="auto"></video>
+              </div>
+            </article>
+            <article class="detail-video-card" data-camera="wrist_left">
+              <h3>wrist_left</h3>
+              <div class="video-stack">
+                <video class="detail-video" muted playsinline preload="auto"></video>
+              </div>
+            </article>
+            <article class="detail-video-card" data-camera="wrist_right">
+              <h3>wrist_right</h3>
+              <div class="video-stack">
+                <video class="detail-video" muted playsinline preload="auto"></video>
+              </div>
+            </article>
+          </div>
+
+          <aside class="action-panel" aria-label="Action 时间序列图表">
+            <div class="action-column" aria-label="左臂 action">
+              <div id="action-left-position" class="action-chart"></div>
+              <div id="action-left-rotation" class="action-chart"></div>
+              <div id="action-left-gripper" class="action-chart"></div>
+            </div>
+            <div class="action-column" aria-label="右臂 action">
+              <div id="action-right-position" class="action-chart"></div>
+              <div id="action-right-rotation" class="action-chart"></div>
+              <div id="action-right-gripper" class="action-chart"></div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.plot.ly/plotly-3.7.0.min.js"></script>
+    <script>
+      const appScript = document.createElement("script");
+      appScript.src = `./app.js?v=${Date.now()}`;
+      appScript.defer = true;
+      document.body.appendChild(appScript);
+    </script>
+  </body>
+</html>

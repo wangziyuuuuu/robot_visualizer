@@ -1,0 +1,13 @@
+# Raw robot collection data can be large and should stay local.
+raw_data/*
+!raw_data/.gitkeep
+!raw_data/.gitattributes
+# Generated preprocessing outputs can be rebuilt.
+processed/*
+!processed/.gitkeep
+
+# Local runtime clutter.
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
